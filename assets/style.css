@@ -4,7 +4,7 @@
 --queens:#ce3557;--tents:#15805a;--daynight:#4654c9;--trail:#f2a51f;
 --bg:#e9f0ee;--card:#fff;--ink:#17312f;--line:#cddbd7;--tint:#dbe7e3;--bad:#e23b3b;
 --a:#237a4a;--ab:#1f7050;--b:#1b6652;--bc:#195b53;--c:#175154;--cd:#16484f;--ce:#154049;--d:#143f4a;--de:#133543;--e:#112c3b;
---r0:#f3a18f;--r1:#f8d06c;--r2:#bedb7c;--r3:#80cba0;--r4:#83cfd6;--r5:#93b7ee;--r6:#bba9ea;--r7:#efaad1;--r8:#d3c4ab}
+--r0:#f68e76;--r1:#ecbf3b;--r2:#d1f19c;--r3:#5cbd90;--r4:#7abac2;--r5:#73abfe;--r6:#cebeff;--r7:#fca6c7;--r8:#e3d5bf;--rim:#c06600}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--night);color:var(--dark);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -65,20 +65,20 @@ main{position:relative;overflow-x:clip;background:var(--e)}
 
 /* Boards, from the game */
 .board>svg{width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}.board-trail>svg{touch-action:none}
-.cell{fill:var(--card)}.cell.given{fill:var(--tint)}.r0{fill:var(--r0)}.r1{fill:var(--r1)}.r2{fill:var(--r2)}.r3{fill:var(--r3)}.r4{fill:var(--r4)}.r5{fill:var(--r5)}.r6{fill:var(--r6)}.r7{fill:var(--r7)}.r8{fill:var(--r8)}
+.cell{fill:var(--card);outline:none}.cell:focus-visible{stroke:var(--ink);stroke-width:16}.cell.given{fill:var(--tint)}.r0{fill:var(--r0)}.r1{fill:var(--r1)}.r2{fill:var(--r2)}.r3{fill:var(--r3)}.r4{fill:var(--r4)}.r5{fill:var(--r5)}.r6{fill:var(--r6)}.r7{fill:var(--r7)}.r8{fill:var(--r8)}
 .grid{stroke:var(--line);stroke-width:2.5;fill:none}.board-queens .grid{stroke:#17312f40}.border{stroke:var(--ink);stroke-width:6;stroke-linecap:round;fill:none}.frame{stroke:var(--ink);stroke-width:7;fill:none}
-.board .crown{fill:var(--ink)}.board .crown-band{stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.55}.board .cross{stroke:var(--ink);stroke-width:7;stroke-linecap:round;opacity:.75}.board .auto .cross{opacity:.3}
-.board .dot{fill:#fff;opacity:.85}.grass{fill:#9ed3ab}.count{font:700 40px Figtree,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;transition:opacity .2s}.count.full{opacity:.35}.count.over{fill:var(--bad)}
-.board .sun circle{fill:var(--trail)}.board .sun path{stroke:var(--trail);stroke-width:7;stroke-linecap:round}.board .moon{fill:var(--daynight)}
-.sign circle{fill:var(--ink)}.sign path{stroke:var(--bg);stroke-width:4.5;stroke-linecap:round;fill:none}
-.walked{fill:#fbe3b9}.path{fill:none;stroke:var(--trail);stroke-width:44;stroke-linecap:round;stroke-linejoin:round}.head{fill:var(--trail);transition:transform .09s linear}
+.board .crown{fill:var(--ink)}.board .crown-band{stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.55}.board .cross{stroke:var(--ink);stroke-width:7;stroke-linecap:round;opacity:.75}.board .auto .cross{opacity:.45}
+.board .dot{fill:#2c7350}.grass{fill:#9ed3ab}.count{font:700 40px Figtree,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;transition:opacity .2s}.count.full{opacity:.62}.count.over{fill:#c62828;text-decoration:underline}
+.board .sun circle{fill:var(--trail);stroke:var(--rim);stroke-width:5}.board .sun path{stroke:var(--rim);stroke-width:7;stroke-linecap:round}.board .moon{fill:var(--daynight)}
+.sign circle{fill:var(--ink)}.sign path{stroke:var(--bg);stroke-width:4;stroke-linecap:round;fill:none}
+.walked{fill:#fbe3b9}.path{fill:none;stroke:var(--trail);stroke-width:44;stroke-linecap:round;stroke-linejoin:round}.path.edge{stroke:var(--rim);stroke-width:52}.head{fill:var(--trail);stroke:var(--rim);stroke-width:4;transition:transform .09s linear}
 .num circle{fill:var(--ink)}.num text{font:700 34px Figtree,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}.wall{stroke:var(--ink);stroke-width:13;stroke-linecap:round}
-.bad{fill:var(--bad);opacity:.55}.dim{fill:var(--bg);opacity:.62}.target{fill:none;stroke:var(--ink);stroke-width:7;stroke-dasharray:16 12;animation:pulse 1s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.4}}
+.bad{fill:var(--bad);opacity:.5}.bad-edge{fill:none;stroke:#a51212;stroke-width:7}.dim{fill:var(--bg);opacity:.62}.target{fill:none;stroke:var(--ink);stroke-width:7;stroke-dasharray:16 12;animation:pulse 1s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.4}}
 .board .in{width:auto;transform-box:fill-box;transform-origin:center}.ring{transform-box:fill-box;transform-origin:center}
 .new.piece .in{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.2) rotate(-14deg)}}.new.mark:not(.piece) .in{animation:tick .14s ease-out}@keyframes tick{from{transform:scale(.3);opacity:0}}
 .new.auto .in{animation:tick .2s ease-out var(--d,0s) backwards}.out .in{animation:gone .13s ease-in forwards}@keyframes gone{to{transform:scale(.2);opacity:0}}
 .mark.wrong .in{animation:shake .34s ease-in-out}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-.bad.new,.grass.new,.walked.new{animation:fade .16s ease-out}@keyframes fade{from{opacity:0}}.num.on .in{animation:hop .34s ease-out}
+.flaw.new,.grass.new,.walked.new{animation:fade .16s ease-out}@keyframes fade{from{opacity:0}}.num.on .in{animation:hop .34s ease-out}
 .sweep{fill:#fff;opacity:0;animation:sweep .42s ease-out}@keyframes sweep{35%{opacity:.6}}.ring{fill:none;stroke:var(--k);stroke-width:9;opacity:0;animation:ring .45s ease-out}@keyframes ring{from{transform:scale(.35);opacity:.9}to{transform:scale(1.15);opacity:0}}.fx{pointer-events:none}
 .won .mark:not(.auto) .in,.won .num .in{animation:hop .5s ease-out var(--d,0s)}@keyframes hop{40%{transform:scale(1.28) rotate(-6deg)}}
 .flow{fill:none;stroke:#fff;stroke-width:20;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.12 1.2;stroke-dashoffset:.13;animation:flow 1s ease-in-out forwards}@keyframes flow{to{stroke-dashoffset:-1}}
